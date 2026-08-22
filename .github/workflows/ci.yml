@@ -33,7 +33,7 @@ jobs:
         run: docker build -t churn-api:${{ github.sha }} .
 
       - name: Smoke-test the container
-        run: python -m pytest tests/ -v
+        run: |
           docker run -d -p 5000:5000 --name churn-api-test churn-api:${{ github.sha }}
           sleep 5
           curl -sf http://localhost:5000/health || (docker logs churn-api-test && exit 1)
